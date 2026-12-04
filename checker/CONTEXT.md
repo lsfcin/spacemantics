@@ -53,21 +53,21 @@ real loader (`tests/conftest.py`), so the tests exercise the parse path, not a b
 <!-- routing:start -->
 ## Routing
 
-| File | Interface | API | Description |
-|------|-----------|-----|-------------|
-| [`__init__.py`](__init__.py) | — | — | **facade** — texpace checker facade: the only import surface. Load a scene, score its claims, read the report. |
-| [`__main__.py`](__main__.py) | — | — | Module entrypoint so the checker runs as `python -m checker <scene.json>`. |
-| [`allen.py`](allen.py) | [`allen.pyi`](allen.pyi) | `relation`, `holds` | Allen's 13 interval relations, with an explicit epsilon. Used twice: over time (tau) and per axis (Rectangle Algebra). |
-| [`cli.py`](cli.py) | — | `main` | CLI: `python -m checker <scene.json>` -> the report, exit 0 iff every scored claim passes. |
-| [`direction.py`](direction.py) | — | `AnchorError`, `axis_for`, `holds` | DIR: projective direction under the three anchors (world / locale / group), decided by Rectangle Algebra on the anchor axis. |
-| [`evaluate.py`](evaluate.py) | — | `check_scene` | Claim evaluation: dispatch one claim to its predicate, with the quantifiers and the temporal wrapper around it. |
-| [`geometry.py`](geometry.py) | — | `Aabb`, `box_region`, `sphere_region`, `point_region`, `interval_along` | Regions: the only geometric primitive the checker owns. Shape + pose -> an axis-aligned box, plus its support interval along any axis. |
-| [`loader.py`](loader.py) | — | `load_scene`, `scene_from` | JSON scene -> Scene IR. Declarations are mandatory: no frame, no units, no tolerance means no parse (SPEC §0). |
-| [`metrics.py`](metrics.py) | — | `PredicateError`, `distance`, `distance_holds`, `compare`, `faces` | Numeric predicates: DIST (point-to-region), and the orientation family (faces / aligned / parallel / perpendicular). |
-| [`rcc8.py`](rcc8.py) | [`rcc8.pyi`](rcc8.pyi) | `relation`, `holds` | RCC-8 topology, evaluated numerically on definite scenes (regions, not constraint networks) -> O(1) per pair. |
-| [`report.py`](report.py) | [`report.pyi`](report.pyi) | `Verdict`, `CheckReport`, `add`, `scored`, `failures` | The verdict record and the report. The checker's whole output surface: one line per claim, plus the scene's free DOFs. |
-| [`scene.py`](scene.py) | — | `SceneError`, `Keyframe`, `Entity`, `Viewpoint`, `Tolerance` | The scene IR the checker actually consumes: entities with pose (possibly keyframed), viewpoints, declarations, claims. |
-| [`types.py`](types.py) | [`types.pyi`](types.pyi) | `TypeDef`, `TypeError_`, `Ontology`, `base_ontology`, `add` | The type ontology and the intrinsic-front flag: the one bit that gates locale-anchored direction (LEXICON §6, dsl/TYPES.md). |
-| [`units.py`](units.py) | [`units.pyi`](units.pyi) | `UnitTypeError`, `UnitContext`, `kind_of`, `Quantity`, `parse` | Unit-tagged quantities: five unit kinds, canonicalization to metres/seconds, and the ordinal type error (C2, C3). |
-| [`vecmath.py`](vecmath.py) | [`vecmath.pyi`](vecmath.pyi) | `add`, `sub`, `scaled`, `dot`, `cross` | Vector and unit-quaternion math in the canonical frame (right-handed, +Z up, +Y forward, +X right). |
+| File | API | Description |
+|------|-----|-------------|
+| `__init__.py` | — | **facade** — texpace checker facade: the only import surface. Load a scene, score its claims, read the report. |
+| `__main__.py` | — | Module entrypoint so the checker runs as `python -m checker <scene.json>`. |
+| `allen.py` | `relation`, `holds` | Allen's 13 interval relations, with an explicit epsilon. Used twice: over time (tau) and per axis (Rectangle Algebra). |
+| `cli.py` | `main` | `python -m checker <scene.json>` -> the report, exit 0 iff every scored claim passes. |
+| `direction.py` | `AnchorError`, `axis_for`, `holds` | DIR: projective direction under the three anchors (world / locale / group), decided by Rectangle Algebra on the anchor axis. |
+| `evaluate.py` | `check_scene` | Claim evaluation: dispatch one claim to its predicate, with the quantifiers and the temporal wrapper around it. |
+| `geometry.py` | `Aabb`, `box_region`, `sphere_region`, `point_region`, `interval_along` | Regions: the only geometric primitive the checker owns. Shape + pose -> an axis-aligned box, plus its support interval along any axis. |
+| `loader.py` | `load_scene`, `scene_from` | JSON scene -> Scene IR. Declarations are mandatory: no frame, no units, no tolerance means no parse (SPEC §0). |
+| `metrics.py` | `PredicateError`, `distance`, `distance_holds`, `compare`, `faces` | Numeric predicates: DIST (point-to-region), and the orientation family (faces / aligned / parallel / perpendicular). |
+| `rcc8.py` | `relation`, `holds` | RCC-8 topology, evaluated numerically on definite scenes (regions, not constraint networks) -> O(1) per pair. |
+| `report.py` | `Verdict`, `CheckReport`, `add`, `scored`, `failures` | The verdict record and the report. The checker's whole output surface: one line per claim, plus the scene's free DOFs. |
+| `scene.py` | `SceneError`, `Keyframe`, `Entity`, `Viewpoint`, `Tolerance` | The scene IR the checker actually consumes: entities with pose (possibly keyframed), viewpoints, declarations, claims. |
+| `types.py` | `TypeDef`, `TypeError_`, `Ontology`, `base_ontology`, `add` | The type ontology and the intrinsic-front flag: the one bit that gates locale-anchored direction (LEXICON §6, dsl/TYPES.md). |
+| `units.py` | `UnitTypeError`, `UnitContext`, `kind_of`, `Quantity`, `parse` | Unit-tagged quantities: five unit kinds, canonicalization to metres/seconds, and the ordinal type error (C2, C3). |
+| `vecmath.py` | `add`, `sub`, `scaled`, `dot`, `cross` | Vector and unit-quaternion math in the canonical frame (right-handed, +Z up, +Y forward, +X right). |
 <!-- routing:end -->

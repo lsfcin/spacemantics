@@ -39,14 +39,14 @@ Grounding: `academy/papers/spacemantics/outputs/texpace-foundations.md` (researc
 
 | File | Description |
 |------|-------------|
-| [`CHECKABILITY.md`](CHECKABILITY.md) | texpace — Checkability Filter (enforced) |
-| [`CONFLICTS.md`](CONFLICTS.md) | texpace — Conventions Reconciliation |
-| [`CONFORMANCE.md`](CONFORMANCE.md) | texpace — Adapter Conformance |
-| [`EXAMPLES.md`](EXAMPLES.md) | texpace — Worked Examples (v2 prose) |
-| [`GRAMMAR-JSON.md`](GRAMMAR-JSON.md) | texpace — JSON Interchange Surface (v2) |
-| [`INVENTORY-ADVISORY.md`](INVENTORY-ADVISORY.md) | texpace — Concept Inventory: advisory and out-of-scope |
-| [`INVENTORY.md`](INVENTORY.md) | texpace — Concept Inventory |
-| [`LEXICON.md`](LEXICON.md) | texpace — Controlled-English Lexicon (v2) |
-| [`SPEC.md`](SPEC.md) | SPEC: texpace DSL |
-| [`TYPES.md`](TYPES.md) | texpace — Type Ontology |
+| `CHECKABILITY.md` | Every INVENTORY concept × {has a working predicate? which one?}. Concepts without one are demoted here, not in a claim table. |
+| `CONFLICTS.md` | The six convention conflicts found across real backends, and texpace's canonical choice for each |
+| `CONFORMANCE.md` | What an adapter must declare and support to carry canonical texpace scenes losslessly |
+| `EXAMPLES.md` | Six examples, kernel-only → fully extended. Every line is a phrasing from the closed LEXICON v2. These are the parser's acceptance suite. |
+| `GRAMMAR-JSON.md` | The JSON AST the checker actually consumes, bijective with GRAMMAR-PROSE.ebnf. This is the real schema — `examples/office.json` is a live instance. |
+| `INVENTORY-ADVISORY.md` | Continuation of INVENTORY.md — the concepts the checkability filter did NOT admit to the kernel |
+| `INVENTORY.md` | One row per spatial/temporal concept: source, dimensions, format support, checkability, and core|module|advisory|out verdict, governed by the checkability filter |
+| `LEXICON.md` | The closed set of phrasings and what each one means. Anything not listed is a parse error, never a guess. |
+| `SPEC.md` | texpace DSL |
+| `TYPES.md` | The closed base-type lattice carrying the intrinsic-front flag that gates the `locale` anchor (LEXICON §6). |
 <!-- routing:end -->

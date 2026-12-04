@@ -17,6 +17,6 @@ Milestone 2 (task generators + cross-model sweep, out of scope here — this is 
 
 | File | Description |
 |------|-------------|
-| [`TAXONOMY-FAMILIES.md`](TAXONOMY-FAMILIES.md) | texpace — Benchmark Families Detail |
-| [`TAXONOMY.md`](TAXONOMY.md) | texpace — Benchmark Scenario Taxonomy |
+| `TAXONOMY-FAMILIES.md` | Per-family task specs: format rationale, spatial concepts exercised, literature anchor, and one concrete L1/L2/L3 example each |
+| `TAXONOMY.md` | 13 task families × 3 difficulty levels; toy/synthetic, machine-checkable, content-only (never rendering-scored) |
 <!-- routing:end -->
