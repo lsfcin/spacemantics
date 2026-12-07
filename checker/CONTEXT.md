@@ -1,54 +1,10 @@
 # texpace checker
 > Deterministic verifier: it owns geometric truth so a model's eyes never assert geometry. Scores claims on definite scenes, O(n²).
 
-The **lift lives here**, not in the grammar (project CONTEXT.md line 13). The checker consumes the AST — a
-JSON scene — and scores its **claims**. Setup and actions build the scene; only claims are scored (LEXICON
-§0). Every predicate compares against an explicit tolerance; equality is never exact.
+Consumes JSON scene IR (`loader.py` → `scene.py` → `evaluate.py` → predicate families `rcc8`/`direction`/`metrics`/`allen` → `report.py`); every predicate compares against an explicit tolerance.
 
-## Import surface
-
-`from checker import load_scene, check_scene` — the [`__init__.py`](__init__.py) facade is the only entry.
-CLI: `python -m checker <scene.json>` → one line per claim, exit 0 iff every scored claim passes. Try it:
-`python -m checker ../examples/office.json`.
-
-## Reading order
-
-| # | File | Owns |
-|---|---|---|
-| 1 | [scene.py](scene.py) | the IR the checker consumes: entities, poses, keyframes, viewpoints, claims |
-| 2 | [loader.py](loader.py) | JSON → `Scene`; rejects a missing header or a non-canonical frame at the door (C1) |
-| 3 | [evaluate.py](evaluate.py) | dispatch one claim → its predicate; quantifiers (`none`/`every`/`count`) and the `HOLD` temporal wrapper |
-| 4 | [rcc8.py](rcc8.py) · [direction.py](direction.py) · [metrics.py](metrics.py) · [allen.py](allen.py) | the four predicate families: topology · projective direction · distance/orientation · time |
-| 5 | [geometry.py](geometry.py) · [vecmath.py](vecmath.py) · [units.py](units.py) · [types.py](types.py) | regions & AABBs · quaternion math (no Euler, C4) · unit-tagged quantities & the ordinal rule (C2) · the intrinsic-front ontology |
-| 6 | [report.py](report.py) | the verdict record: PASS / FAIL / **ERROR** / SKIPPED |
-
-## The three verdicts that are not PASS
-
-- **FAIL** — the claim is well-formed and false. A geometric disagreement.
-- **ERROR** — the claim is **not evaluable as written**: an ordinal quantity in a metric predicate (C2), a
-  projective term with no readable frame (the arity gate, SPEC §1.2), a duration on an ordinal timebase
-  (C3). Never silently a FAIL — an unwritable claim is a different fact from a false one.
-- **SKIPPED** — a DOF the scene declared `free`. Reported, never scored (LEXICON §1).
-
-## What it checks, and what fell out
-
-The concept-by-concept filter run — which `core` concepts have a working predicate, and the four that were
-**demoted** for lacking one — is [`../dsl/CHECKABILITY.md`](../dsl/CHECKABILITY.md). Read it before claiming
-"every core concept is checkable": four are not, and it says which.
-
-## Known approximations (honest, not hidden)
-
-- **Regions are AABBs.** A rotated box is bounded by the AABB of its rotated half-extent — exact when
-  axis-aligned, conservative otherwise (`geometry.box_region`). Oriented-box overlap is future work.
-- **`faces`/`DIST` schematize the figure to its centroid** (foundations §3). A tall object's centroid
-  carries a height offset the angle tolerance must absorb — hence `office.json` declares 6° there.
-- **Group interpolation of orientation is nearest-keyframe, not slerp.** Positions lerp; orientation snaps
-  at the midpoint. Fine for order/topology claims; a slerp is needed before scoring smooth rotation.
-
-## Tests
-
-`python -m pytest tests` from the project root — 39 cases, all green. Fixtures build scenes through the
-real loader (`tests/conftest.py`), so the tests exercise the parse path, not a bypass.
+- **Surface:** `from checker import load_scene, check_scene` ([`__init__.py`](__init__.py)) · CLI: `python -m checker <scene.json>` (exit 0 iff all scored claims PASS) · Tests: `python -m pytest tests`.
+- **Verdicts (`PASS`/`FAIL`/`ERROR`/`SKIPPED`), checkability filter, and known approximations:** [`SPECS.md`](SPECS.md) · [`../dsl/CHECKABILITY.md`](../dsl/CHECKABILITY.md).
 
 <!-- routing:start -->
 ## Routing
@@ -56,6 +12,7 @@ real loader (`tests/conftest.py`), so the tests exercise the parse path, not a b
 | File | API | Description |
 |------|-----|-------------|
 | `__init__.py` | — | **facade** — texpace checker facade: the only import surface. Load a scene, score its claims, read the report. |
+| `SPECS.md` | — | Verdict semantics, checkability coverage, and geometric approximations for the deterministic spatial checker. |
 | `__main__.py` | — | Module entrypoint so the checker runs as `python -m checker <scene.json>`. |
 | `allen.py` | `relation`, `holds` | Allen's 13 interval relations, with an explicit epsilon. Used twice: over time (tau) and per axis (Rectangle Algebra). |
 | `cli.py` | `main` | `python -m checker <scene.json>` -> the report, exit 0 iff every scored claim passes. |
