@@ -3,9 +3,8 @@
 > spec: none
 > goal: [spacemantics](../../../brain/goals/spacemantics.md)
 
-Holds JSON pose output constant and toggles checker feedback (`SVG`, `WITHOUT`, `blind`, `WITH`), scoring all arms with the same geometric checker (`WITH − blind` = verifiable feedback lift; [CHECKABILITY.md](../dsl/CHECKABILITY.md)). Entrypoint: `python -m bench.run --model <provider:id> --tasks tasks_2d.json --k 3` (`opencode` stays pinned to the `plan` agent).
-
-Arm definitions, CLI transport rules, and pilot honesty notes: [`SPECS.md`](SPECS.md).
+Holds JSON pose output constant across `SVG`, `WITHOUT`, `blind`, and `WITH` (`WITH - blind` = verifiable feedback lift; [CHECKABILITY.md](../dsl/CHECKABILITY.md)).
+Run `python -m bench.run --model <provider:id> --tasks tasks_2d.json --k 3` (`opencode` pinned to `plan`); arm specs, CLI rules, and caveats in [`SPECS.md`](SPECS.md).
 
 <!-- routing:start -->
 ## Routing

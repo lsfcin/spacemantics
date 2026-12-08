@@ -1,10 +1,9 @@
 # texpace checker
 > Deterministic verifier: it owns geometric truth so a model's eyes never assert geometry. Scores claims on definite scenes, O(n²).
 
-Consumes JSON scene IR (`loader.py` → `scene.py` → `evaluate.py` → predicate families `rcc8`/`direction`/`metrics`/`allen` → `report.py`); every predicate compares against an explicit tolerance.
-
-- **Surface:** `from checker import load_scene, check_scene` ([`__init__.py`](__init__.py)) · CLI: `python -m checker <scene.json>` (exit 0 iff all scored claims PASS) · Tests: `python -m pytest tests`.
-- **Verdicts (`PASS`/`FAIL`/`ERROR`/`SKIPPED`), checkability filter, and known approximations:** [`SPECS.md`](SPECS.md) · [`../dsl/CHECKABILITY.md`](../dsl/CHECKABILITY.md).
+Pipeline: JSON IR (`loader.py` → `scene.py` → `evaluate.py` → `rcc8`/`direction`/`metrics`/`allen` → `report.py`); explicit tolerance per predicate.
+Surface: `from checker import load_scene, check_scene` · `python -m checker <scene.json>` (exit 0 iff all pass) · `python -m pytest tests`.
+Verdicts (`PASS`/`FAIL`/`ERROR`/`SKIPPED`) and approximations: [`SPECS.md`](SPECS.md) · [`../dsl/CHECKABILITY.md`](../dsl/CHECKABILITY.md).
 
 <!-- routing:start -->
 ## Routing

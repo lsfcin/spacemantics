@@ -3,41 +3,8 @@
 > spec: none
 > goal: [spacemantics](../../../brain/goals/spacemantics.md)
 
-The "recognized viewer" side of the project: texpace owns geometric *truth* via the checker; an adapter
-turns a scene into something a **human can look at**. Renders are never scored — they exist so a person can
-eyeball what the checker verified (the visual eyeball gate).
-
-## What it does now
-
-`render_document(document, title)` → an SVG string: top-down footprints of every entity (box → rect,
-sphere → circle) with the **checker's verdicts drawn on** — any object that breaks a claim is red, and a
-side panel lists each claim PASS/FAIL. So the picture *shows* what the checker caught.
-
-```bash
-python -m adapters ../examples/office.json          # scene JSON -> SVG on stdout
-```
-
-`render_pair(...)` puts two scenes side by side — e.g. a raw layout vs a checker-verified one (the
-WITH/WITHOUT visual).
-
-## Files
-
-| File | Owns |
-|---|---|
-| [svg.py](svg.py) | scene → SVG: 2D projection, footprints, verdict colouring + panel; invertible (`id` per shape + `data-*` frame metadata) |
-| [svg_parse.py](svg_parse.py) | SVG → poses: the round-trip. Emitter output inverted exactly; model-emitted SVG read under the metre contract (1 unit = 1 m, y flipped) |
-| [__main__.py](__main__.py) | `python -m adapters <scene.json>` |
-
-`parse_poses(text)` tolerates prose/fences around the SVG and returns `{name: {position, orientation}}`
-for every `<rect>`/`<circle>` carrying an `id`. This is what lets the bench's raw-SVG arm be scored by
-the checker (see [bench/CONTEXT.md](../bench/CONTEXT.md)).
-
-## Honest scope
-
-- **2D top-down only** today. A 3D scene is projected to its XY footprints — fine for planar layouts (UI,
-  floor plans, iso maps); a real 3D view (isometric / glTF) is later work.
-- The parser reads **positions, not sizes**: scoring takes shapes from the task spec. A full SVG→scene
-  round-trip that also recovers extents (the cross-format consistency test) is still owed.
+Recognized-viewer half: `render_document` / `render_pair` emit top-down XY SVG footprints with checker verdicts drawn on (renders are never scored — human eyeball gate only).
+`parse_poses` extracts `{name: {position, orientation}}` (1 unit = 1 m, y flipped) for [`../bench/`](../bench/CONTEXT.md) raw-SVG scoring; CLI, file roles, and 2D/extent limitations in [`SPECS.md`](SPECS.md).
 
 <!-- routing:start -->
 ## Routing
